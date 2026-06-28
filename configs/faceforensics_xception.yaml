@@ -1,0 +1,19 @@
+# Real-data template: train an Xception detector on extracted FaceForensics++
+# face crops and measure cross-dataset AUC on Celeb-DF and DFDC.
+# Requires PyTorch + a GPU and the datasets extracted via scripts/extract_faces.py.
+seed: 1234
+output_dir: results/ffpp_xception
+dataset:
+  name: faceforensics
+  args: {root: data/faceforensics, image_size: 256}
+model:
+  name: deep
+  args: {arch: xception, epochs: 20, batch_size: 32, lr: 0.0002, image_size: 256}
+train: {data_fraction: 1.0}
+eval:
+  bootstrap_ci: true
+  cross:
+    - name: celebdf
+      args: {root: data/celebdf, image_size: 256}
+    - name: dfdc
+      args: {root: data/dfdc, image_size: 256}

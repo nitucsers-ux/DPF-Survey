@@ -1,0 +1,11 @@
+# Single-detector run: frequency-domain detector (azimuthal spectrum + DCT).
+seed: 1234
+output_dir: results
+dataset:
+  name: synthetic
+  args: {image_size: 128, seed: 1234, n_per_class: {train: 400, val: 100, test: 200}}
+model:
+  name: spectral
+  args: {classifier: logreg}
+train: {data_fraction: 1.0}
+eval: {bootstrap_ci: true}

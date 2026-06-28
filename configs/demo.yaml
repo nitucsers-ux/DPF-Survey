@@ -1,0 +1,44 @@
+# Reproducible demo benchmark: no downloads, runs on CPU in well under a minute.
+# Regenerates every number in results/ and every "demonstration" table/figure
+# in the paper from a fixed seed.
+seed: 1234
+output_dir: results
+
+dataset:
+  name: synthetic
+  args:
+    image_size: 128
+    seed: 1234
+    domain: standard
+    difficulty: 0.45
+    n_per_class: {train: 400, val: 100, test: 200}
+
+train:
+  data_fraction: 1.0          # set <1.0 for the low-data ablation
+
+eval:
+  bootstrap_ci: true
+  # cross-dataset slots: point these at extracted real datasets to measure
+  # generalisation. They are skipped gracefully if the folders are absent.
+  cross:
+    - name: synthetic          # shifted domain: different artifact-family mix
+      args:
+        image_size: 128
+        seed: 9999
+        domain: shifted        # compress/warp-heavy => genuine domain shift
+        difficulty: 0.45
+        n_per_class: {train: 10, val: 10, test: 200}
+
+# The set of detectors compared in the benchmark.
+detectors:
+  - name: spectral
+    args: {classifier: logreg}
+  - name: spatial
+    args: {classifier: rf}
+  - name: fusion
+    args: {classifier: gboost}
+  - name: feature
+    args: {classifier: svm, features: [spectrum, dct, cooccurrence, color]}
+  # Deep detectors activate automatically when PyTorch is installed:
+  # - name: deep
+  #   args: {arch: mesonet, epochs: 8, batch_size: 32}

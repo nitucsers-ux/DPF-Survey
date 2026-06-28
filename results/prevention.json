@@ -1,0 +1,17 @@
+{
+  "adversarial": {
+    "l_inf_budget": 8.0,
+    "mean_disruption_rmse": 1.8894645838243576,
+    "mean_psnr_db": 41.05612538655599
+  },
+  "watermark": {
+    "auth_threshold": 0.9,
+    "benign_authentic_rate": 1.0,
+    "benign_block_pass_mean": 1.0,
+    "localization_fpr": 0.055859375,
+    "localization_recall": 0.487109375,
+    "separation": 0.16367187500000002,
+    "tamper_block_pass_mean": 0.836328125,
+    "tamper_flagged_rate": 1.0
+  }
+}
